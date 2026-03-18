@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subways of Budapest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div id="screen-menu" class="screen active">
+        <h1>Subways of Budapest</h1>
+        <div class="menu-buttons">
+            <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+            <button id="btnStart">Start Game</button>
+            <button id="btnRules">Rules</button>
+        </div>
+
+        <h2>High Scores</h2>
+        <table id="scoreTable">
+            <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Score</th>
+                <th>Time</th>
+                <th>Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="screen-rules" class="screen">
+        <h1>Game Rules</h1>
+        <div class="rules-content">
+            <h3>Objective</h3>
+            <p>Build 4 metro lines across Budapest, connecting stations and maximizing your score.</p>
+
+            <h3>How to Play</h3>
+            <ul>
+                <li>Each round represents building one metro line</li>
+                <li>Draw cards showing station types (A, B, C, D) and placement rules</li>
+                <li>Connect stations by clicking valid targets highlighted in green</li>
+                <li>You can draw up to 8 cards per line</li>
+                <li>Lines can be straight (horizontal/vertical) or diagonal</li>
+                <li>Lines cannot cross each other or pass through stations</li>
+            </ul>
+
+            <h3>Scoring</h3>
+            <ul>
+                <li><strong>Districts (PK):</strong> Number of different districts covered</li>
+                <li><strong>Max Stations (PM):</strong> Maximum stations in one district</li>
+                <li><strong>Danube Crossings (PD):</strong> Lines crossing between left/right sides</li>
+                <li><strong>Round Score:</strong> PK × PM + PD</li>
+                <li><strong>Junctions:</strong> 2 lines = 2pts, 3 lines = 5pts, 4 lines = 9pts</li>
+                <li><strong>Railway Bonus:</strong> Connect to train stations for extra points</li>
+            </ul>
+
+            <h3>Special Stations</h3>
+            <ul>
+                <li><strong>Train Stations (🚆):</strong> Advance railway slider for bonus points</li>
+                <li><strong>Joker (?):</strong> Matches any card type</li>
+                <li><strong>Joker Card (★):</strong> Can connect to any station type</li>
+            </ul>
+        </div>
+        <button id="btnBackMenu">Back to Menu</button>
+    </div>
+
+    <div id="screen-game" class="screen">
+        <div class="game-layout">
+            <div class="left-panel">
+                <div class="header">
+                    <div class="header-left">
+                        <div class="round-info">
+                            <span>Round <span id="roundIdx">1</span>/4</span>
+                            <div id="lineDot" class="line-dot"></div>
+                            <span id="lineName">Line Name</span>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <span>Player: <span id="who">Player</span></span>
+                        <span>⏱ <span id="timer">00:00</span></span>
+                    </div>
+                </div>
+
+                <div class="board-container">
+                    <div id="board">
+                        <svg id="linesLayer" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid meet">
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="card-section">
+                    <h3>Deck</h3>
+                    <div class="card-display">
+                        <div class="card-face" id="cardFace">?</div>
+                        <div>Type: <span id="cardType">—</span></div>
+                        <div class="card-buttons">
+                            <button id="btnDraw">Draw card</button>
+                            <button id="btnSkip">Skip</button>
+                        </div>
+                    </div>
+                    <p>Round <span id="roundIdx2">1</span>/4</p>
+                    <p>Cards drawn: <span id="drawnCount">0</span>/8</p>
+                </div>
+
+                <div class="railway-section">
+                    <label>Railway slider: <span id="railScore">0</span></label>
+                    <div id="railSlider"></div>
+                </div>
+
+                <div class="scores-section">
+                    <h3>Round Score</h3>
+                    <div class="score-line">
+                        <span>PK districts:</span>
+                        <strong id="pk">0</strong>
+                    </div>
+                    <div class="score-line">
+                        <span>PM max in one district:</span>
+                        <strong id="pm">0</strong>
+                    </div>
+                    <div class="score-line">
+                        <span>PD Danube crossings:</span>
+                        <strong id="pd">0</strong>
+                    </div>
+                    <div class="score-line">
+                        <span>Round FP:</span>
+                        <strong id="roundScore">0</strong>
+                    </div>
+                </div>
+
+                <div class="scores-section">
+                    <h3>Total Score</h3>
+                    <div class="score-line">
+                        <span>Sum(FP):</span>
+                        <strong id="sumFP">0</strong>
+                    </div>
+                    <div class="score-line">
+                        <span>Junctions:</span>
+                        <strong id="jx">0</strong>
+                    </div>
+                    <div class="score-line">
+                        <span>Railway:</span>
+                        <strong id="railScore2">0</strong>
+                    </div>
+                    <div class="total-score">
+                        Final: <span id="finalScore">0</span>
+                    </div>
+                </div>
+
+                <button id="btnEndRound" class="end-round-btn">End Round</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
